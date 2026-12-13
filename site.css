@@ -218,6 +218,8 @@ button { cursor: pointer; }
 }
 .product-info { padding-block: .35rem; min-width: 0; }
 .product-info h3 { font-size: clamp(1.75rem, 3.8vw, 3.7rem); letter-spacing: -.039em; line-height: 1.05; overflow-wrap: anywhere; }
+.steam-coal .product-info { container-type: inline-size; }
+#coal-title { font-size: min(8.15cqi, 3.15rem); }
 .product-info > p { margin: .65rem 0 .95rem; color: var(--muted); }
 .specs > div {
   display: flex; gap: .7rem; justify-content: space-between; padding: .6rem 0;
@@ -281,6 +283,10 @@ button { cursor: pointer; }
   display: grid; grid-template-columns: 1.73fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr));
   gap: clamp(.45rem, 1.15vw, .95rem); height: clamp(260px, 27vw, 350px);
 }
+#panel-packing .route-gallery {
+  grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto; height: auto;
+}
+#panel-packing .gallery-photo { grid-area: auto; aspect-ratio: 1; }
 .route-panel:not([hidden]) { animation: route-panel-enter .3s ease-out both; }
 @keyframes route-panel-enter {
   from { opacity: .35; transform: translateY(4px); }
@@ -449,6 +455,9 @@ body:has(.photo-dialog[open]) { overflow: hidden; }
   .route-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto; height: auto; }
   .gallery-feature { grid-column: span 2; grid-row: auto; aspect-ratio: 1.55; }
   .gallery-photo:not(.gallery-feature) { aspect-ratio: 1.27; }
+  #panel-packing .route-gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #panel-packing .gallery-photo { grid-column: span 2; }
+  #panel-packing .gallery-photo:last-child { grid-column: 2 / span 2; }
   .photo-label { left: .55rem; bottom: .55rem; font-size: .74rem; }
   .request-inner { grid-template-columns: minmax(0, 1fr); }
   .contact-actions { margin-inline: auto; }
