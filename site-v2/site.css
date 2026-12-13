@@ -12,7 +12,7 @@
   --photo-radius: 12px;
   font: 16px/1.5 "Helvetica Neue", Arial, sans-serif;
   color: var(--ink);
-  background: var(--light);
+  background: var(--dark);
   scrollbar-gutter: stable;
   scroll-behavior: smooth;
 }
@@ -32,7 +32,15 @@ button { cursor: pointer; }
   position: fixed; z-index: 4; left: 1rem; top: 1rem;
   padding: .6rem 1rem; background: var(--light); color: var(--ink);
 }
-.masthead { color: #f8f2e9; background: var(--dark); }
+#main { background: var(--light); }
+body:has(> .masthead) .shell {
+  --side-safe-area: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  width: min(100% - clamp(2rem, 9.5vw, 9rem), 100% - 2 * var(--side-safe-area), 1320px);
+}
+.masthead {
+  color: #f8f2e9; background: var(--dark);
+  padding-block-start: env(safe-area-inset-top, 0px);
+}
 .masthead-inner {
   min-height: 72px; display: grid; grid-template-columns: minmax(0, 1fr) auto;
   align-items: center; gap: 1rem; border-bottom: 1px solid #6f6a624f;
@@ -359,7 +367,7 @@ body:has(.photo-dialog[open]) { overflow: hidden; }
 .request-checklist dd { color: var(--muted); }
 .request-checklist dt, .request-checklist dd { font-size: .91rem; line-height: 1.35; }
 
-.footer { background: var(--dark); color: #f8f2e9; }
+.footer { background: var(--dark); color: #f8f2e9; padding-block-end: env(safe-area-inset-bottom, 0px); }
 .footer-inner {
   padding-block: clamp(1.2rem, 2.6vw, 2.35rem) .9rem;
 }
