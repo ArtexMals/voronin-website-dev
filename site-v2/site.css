@@ -14,7 +14,6 @@
   color: var(--ink);
   background: var(--dark);
   scrollbar-gutter: stable;
-  scroll-padding-top: var(--masthead-height, 0px);
   scroll-behavior: smooth;
 }
 
@@ -34,6 +33,10 @@ button { cursor: pointer; }
   padding: .6rem 1rem; background: var(--light); color: var(--ink);
 }
 #main { background: var(--light); }
+:root:has(body > .masthead) {
+  --masthead-row-height: 72px;
+  scroll-padding-top: var(--masthead-height, calc(var(--masthead-row-height) + env(safe-area-inset-top, 0px)));
+}
 body:has(> .masthead) .shell {
   --side-safe-area: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   width: min(100% - clamp(2rem, 9.5vw, 9rem), 100% - 2 * var(--side-safe-area), 1320px);
@@ -47,7 +50,7 @@ body:has(> .masthead) .shell {
 }
 .masthead-inner {
   transition: border-color var(--palette-transition);
-  min-height: 72px; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  min-height: var(--masthead-row-height); display: grid; grid-template-columns: minmax(0, 1fr) auto;
   align-items: center; gap: 1rem; border-bottom: 1px solid #6f6a624f;
 }
 .mark { width: fit-content; font-weight: 850; font-size: 2rem; line-height: 1; letter-spacing: -.055em; }
@@ -447,7 +450,8 @@ body:has(.photo-dialog[open]) { overflow: hidden; }
 @media (max-width: 680px) {
   .terms, .request { min-height: 0; }
   .terms-inner { grid-template-columns: minmax(0, 1fr); }
-  .masthead-inner { min-height: 64px; gap: .55rem; }
+  :root:has(body > .masthead) { --masthead-row-height: 64px; }
+  .masthead-inner { gap: .55rem; }
   .masthead .mark { font-size: clamp(1.28rem, 5vw, 1.8rem); }
   .masthead .mark-prefix { display: block; margin-bottom: .12em; }
   .documents-header .mark { font-size: clamp(1.35rem, 5vw, 2rem); }
