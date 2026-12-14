@@ -1,3 +1,20 @@
+const masthead = document.querySelector(".masthead");
+const hero = document.querySelector(".hero");
+const footer = document.querySelector(".footer");
+const page = document.documentElement;
+
+function updateMasthead() {
+  const edge = masthead.getBoundingClientRect().bottom + 1;
+  const light = hero.getBoundingClientRect().bottom <= edge
+    && footer.getBoundingClientRect().top > edge;
+  masthead.classList.toggle("is-light", light);
+}
+
+new ResizeObserver(() => {
+  page.style.setProperty("--masthead-height", `${masthead.offsetHeight}px`);
+  queueShift();
+}).observe(masthead);
+
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const route = document.querySelector("#route");
 const tabs = [...route.querySelectorAll('[role="tab"]')];
@@ -59,6 +76,7 @@ dialog.addEventListener("close", () => photoTrigger?.focus());
 let frame = 0;
 function updateShift() {
   frame = 0;
+  updateMasthead();
   const box = route.getBoundingClientRect();
   const shift = motion.matches ? 0 : Math.max(-18, Math.min(18, (innerHeight / 2 - (box.top + box.height / 2)) * .025));
   route.style.setProperty("--route-shift", `${shift}px`);
