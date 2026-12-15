@@ -22,6 +22,9 @@
   border-bottom: 1px solid var(--divider);
 }
 #delivery-map .map-title { font-weight: 740; text-wrap: pretty; }
+#delivery-map .map-address {
+  display: block; color: var(--muted); font-size: .8rem; font-weight: 550; line-height: 1.25;
+}
 #delivery-map .map-title:focus { outline: none; }
 #delivery-map .map-title:focus-visible { outline: 2px solid var(--accent); }
 #delivery-map .map-title span { color: var(--accent); }

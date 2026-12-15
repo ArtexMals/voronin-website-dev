@@ -372,6 +372,14 @@ body:has(.photo-dialog[open]) { overflow: hidden; }
 .contact-actions a:hover { background: #44352d; }
 .contact-actions img { display: block; flex: none; width: 18px; height: 18px; }
 .contact-actions .contact-number { font-variant-numeric: tabular-nums; }
+.contact-details {
+  display: grid; grid-template-columns: max-content minmax(0, 1fr);
+  gap: .45rem .85rem; margin-top: 1rem;
+  font-size: .91rem; line-height: 1.4;
+}
+.contact-details > div { display: contents; }
+.contact-details dt { font-weight: 670; }
+.contact-details dd { color: var(--muted); text-wrap: pretty; }
 .request-checklist {
   padding: clamp(1rem, 2.4vw, 1.6rem); border: 1px solid #d5d0c4;
   border-radius: var(--photo-radius); background: var(--paper);

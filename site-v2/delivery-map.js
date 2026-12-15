@@ -107,7 +107,7 @@ const markers = destinations.map(({name,point},index) => {
   marker.addEventListener('click', event => {
     if (event.detail === 0 || (!index && label.contains(event.target))) {
       event.stopPropagation();
-      show(index, true);
+      show(index, true, index === 0);
     }
   });
   byId('points').append(marker);
@@ -145,7 +145,7 @@ stage.addEventListener('click', event => {
       minimum = distance;
     }
   });
-  if (closest !== -1) show(closest, true);
+  if (closest !== -1) show(closest, true, closest === 0);
 });
 
 overview.addEventListener('click', () => show(0, true));
@@ -229,7 +229,7 @@ function drawRoute() {
   context.stroke(path);
 }
 
-function show(index, moveFocus) {
+function show(index, moveFocus, showWarehouseAddress = false) {
   if (current !== index) {
     current = index;
     const destination = destinations[index];
@@ -237,13 +237,20 @@ function show(index, moveFocus) {
     cityLabel.textContent = isOverview ? 'Выберите город' : destination.name;
     byId('route-meta').hidden = isOverview;
     atlas.toggleAttribute('data-route',!isOverview);
-    title.textContent = isOverview ? 'Склад · Нижнегорский' : 'Нижнегорский → ' + destination.name;
+    if (!isOverview) title.textContent = 'Нижнегорский → ' + destination.name;
     byId('distance').textContent = isOverview ? '' : destination.distance + ' км';
     const note = byId('map-note');
     note.textContent = isOverview ? (note.dataset.overviewNote || 'Выберите город, чтобы увидеть маршрут.') : (note.dataset.routeNote || 'Километраж по Яндекс Картам от центра Нижнегорского.');
     buttons.forEach(({element,index:i}) => element.setAttribute('aria-pressed',String(i === index)));
     markers.slice(1).forEach((marker,i) => marker.setAttribute('aria-pressed',String(i + 1 === index)));
     drawRoute();
+  }
+  if (index === 0) title.textContent = 'Склад · Нижнегорский';
+  if (showWarehouseAddress) {
+    const address = document.createElement('small');
+    address.className = 'map-address';
+    address.textContent = byId('warehouse-street').textContent;
+    title.append(address);
   }
   if (moveFocus) title.focus({preventScroll:true});
 }
