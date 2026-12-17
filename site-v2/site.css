@@ -37,7 +37,7 @@ button { cursor: pointer; }
   --masthead-row-height: 72px;
   scroll-padding-top: var(--masthead-height, calc(var(--masthead-row-height) + env(safe-area-inset-top, 0px)));
 }
-body:has(> .masthead) .shell {
+:is(body:has(> .masthead), .documents-body) .shell {
   --side-safe-area: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   width: min(100% - clamp(2rem, 9.5vw, 9rem), 100% - 2 * var(--side-safe-area), 1320px);
 }
@@ -412,6 +412,7 @@ body:has(.photo-dialog[open]) { overflow: hidden; }
 }
 .footer :focus-visible { outline-color: #f1b58d; outline-offset: 2px; }
 .documents-body {
+  padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
   min-height: 100vh; background: radial-gradient(ellipse at 70% 0%, #332820 0, transparent 40%) var(--dark);
   color: #fff3e4;
 }
